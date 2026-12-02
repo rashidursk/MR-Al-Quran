@@ -21,8 +21,10 @@ jobs:
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/OFL.txt -o app/src/main/assets/ScheherazadeNew-OFL.txt
           curl --fail --location --retry 3 'https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf' -o app/src/main/assets/NotoNaskhArabic.ttf
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/OFL.txt -o app/src/main/assets/NotoNaskhArabic-OFL.txt
+      - name: Verify private Indo-Pak build assets
+        run: python3 tools/verify_indopak.py
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MR-Al-Quran-v2.6.0
+          name: MR-Al-Quran-v2.7.0
           path: app/build/outputs/apk/debug/*.apk
