@@ -54,7 +54,7 @@ jobs:
           apk=app/build/outputs/apk/release/app-release.apk
           report=$("$signer" verify --verbose --print-certs "$apk")
           printf '%s\n' "$report"
-          signed=$(printf '%s\n' "$report" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          signed=$(printf '%s\n' "$report" | sed -n 's/^.*Signer.*certificate SHA-256 digest: //p')
           [[ "$signed" == "$EXPECTED_CERT" ]] || { echo 'APK certificate mismatch.' >&2; exit 1; }
           mkdir -p dist
           cp "$apk" dist/MR-Al-Quran-v2.7.3-signed.apk
