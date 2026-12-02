@@ -1,0 +1,1 @@
+<resources><style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar"><item name="colorPrimary">#075747</item><item name="colorSecondary">#16836C</item><item name="android:windowBackground">#075747</item><item name="android:windowSplashScreenBackground">#075747</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/quran_icon</item></style></resources>
