@@ -57,9 +57,9 @@ jobs:
           signed=$(printf '%s\n' "$report" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
           [[ "$signed" == "$EXPECTED_CERT" ]] || { echo 'APK certificate mismatch.' >&2; exit 1; }
           mkdir -p dist
-          cp "$apk" dist/MR-Al-Quran-v2.7.2-signed.apk
+          cp "$apk" dist/MR-Al-Quran-v2.7.3-signed.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: MR-Al-Quran-v2.7.2-signed
+          name: MR-Al-Quran-v2.7.3-signed
           path: dist/*.apk
           if-no-files-found: error
