@@ -1,4 +1,4 @@
-# MR Al Quran 2.7.1 — private built-in Indo-Pak edition
+# MR Al Quran 2.7.2 — private built-in Indo-Pak edition
 
 Run `python tools/prepare_indopak.py ~/storage/downloads` with the exact three original ZIPs supplied for this project. This creates the Android assets directly from those local originals, preserving the font, all 6,236 ayah texts and all 610 page JSON files byte-for-byte. `python tools/verify_indopak.py` checks the asset hashes. The source update archive intentionally does not redistribute the font or original resource payloads. The built APK contains the prepared assets, with no in-app import required. The first launch of this edition selects Indo-Pak once; later font preferences are respected. Package ID and existing preferences/caches are unchanged.
 

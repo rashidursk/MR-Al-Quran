@@ -1,5 +1,10 @@
 name: Build Android APK
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,8 +28,38 @@ jobs:
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/OFL.txt -o app/src/main/assets/NotoNaskhArabic-OFL.txt
       - name: Verify private Indo-Pak build assets
         run: python3 tools/verify_indopak.py
-      - run: gradle assembleDebug
+      - name: Build permanent signed release
+        env:
+          QURAN_KEYSTORE_B64: ${{ secrets.QURAN_KEYSTORE_B64 }}
+          QURAN_STORE_PASSWORD: ${{ secrets.QURAN_STORE_PASSWORD }}
+          QURAN_KEY_ALIAS: ${{ secrets.QURAN_KEY_ALIAS }}
+          QURAN_KEY_PASSWORD: ${{ secrets.QURAN_KEY_PASSWORD }}
+          EXPECTED_CERT: ${{ vars.QURAN_CERT_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          for name in QURAN_KEYSTORE_B64 QURAN_STORE_PASSWORD QURAN_KEY_ALIAS QURAN_KEY_PASSWORD EXPECTED_CERT; do
+            if [[ -z "${!name}" ]]; then echo "Missing signing setting: $name" >&2; exit 1; fi
+          done
+          export QURAN_KEYSTORE_PATH="$RUNNER_TEMP/quran-release.keystore"
+          trap 'rm -f "$QURAN_KEYSTORE_PATH"' EXIT
+          printf '%s' "$QURAN_KEYSTORE_B64" | base64 --decode > "$QURAN_KEYSTORE_PATH"
+          actual=$(keytool -exportcert -keystore "$QURAN_KEYSTORE_PATH" -alias "$QURAN_KEY_ALIAS" -storepass:env QURAN_STORE_PASSWORD | sha256sum | cut -d ' ' -f 1)
+          [[ "$actual" == "$EXPECTED_CERT" ]] || { echo 'Signing certificate mismatch; refusing release.' >&2; exit 1; }
+          unset QURAN_KEYSTORE_B64
+          gradle --no-daemon assembleRelease
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -n "$signer"
+          apk=app/build/outputs/apk/release/app-release.apk
+          report=$("$signer" verify --verbose --print-certs "$apk")
+          printf '%s\n' "$report"
+          signed=$(printf '%s\n' "$report" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          [[ "$signed" == "$EXPECTED_CERT" ]] || { echo 'APK certificate mismatch.' >&2; exit 1; }
+          mkdir -p dist
+          cp "$apk" dist/MR-Al-Quran-v2.7.2-signed.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: MR-Al-Quran-v2.7.1
-          path: app/build/outputs/apk/debug/*.apk
+          name: MR-Al-Quran-v2.7.2-signed
+          path: dist/*.apk
+          if-no-files-found: error
