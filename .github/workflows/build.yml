@@ -26,5 +26,5 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MR-Al-Quran-v2.7.0
+          name: MR-Al-Quran-v2.7.1
           path: app/build/outputs/apk/debug/*.apk

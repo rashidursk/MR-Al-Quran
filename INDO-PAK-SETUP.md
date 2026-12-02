@@ -1,4 +1,4 @@
-# MR Al Quran 2.7.0 — private built-in Indo-Pak edition
+# MR Al Quran 2.7.1 — private built-in Indo-Pak edition
 
 Run `python tools/prepare_indopak.py ~/storage/downloads` with the exact three original ZIPs supplied for this project. This creates the Android assets directly from those local originals, preserving the font, all 6,236 ayah texts and all 610 page JSON files byte-for-byte. `python tools/verify_indopak.py` checks the asset hashes. The source update archive intentionally does not redistribute the font or original resource payloads. The built APK contains the prepared assets, with no in-app import required. The first launch of this edition selects Indo-Pak once; later font preferences are respected. Package ID and existing preferences/caches are unchanged.
 
@@ -7,3 +7,6 @@ The TTF metadata identifies AlQuran IndoPak by QuranWBW, Ayman Siddiqui, and cre
 
 ## Integrity and limits
 All 6,236 verse IDs and 83,668 layout word IDs checked, 610 pages (607 with 15 lines, two with 8, one with 10). Font cmap covers every non-whitespace character in both Arabic datasets. Comparing the two original sources after ignoring whitespace found two differences in placement/order of a fatha relative to alif, at 27:21 and 59:13. Neither source was edited; page mode shows the original page file and flags affected pages. Have a qualified reviewer check both before relying on them. Page indices are derived from verse-end markers; not an independent Quran proofreading. Line-wise rendering auto-fits to width; exact printed justification, on-device shaping and Android build not tested. Arabic offline reading and page mode are designed to work without fetching data. Bengali translation, Uthmani text and other API-dependent functionality still require first download; audio needs cached downloads or network. In a fresh uncached surah, copy/share is available after fetching and reopening the normal reader. Existing installed app signing requirements still apply.
+
+## 2.7.1 line layout
+The original font and JSON assets are unchanged. Each original line is shaped as a whole RTL StaticLayout and measured by the rendered ink, with 5dp space above and below. Actual on-device rendering, clipping, and page height require testing.
