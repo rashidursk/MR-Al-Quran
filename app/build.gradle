@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.mrvisiontech.quran'; compileSdk 35
- defaultConfig { applicationId 'com.mrvisiontech.quran'; minSdk 23; targetSdk 34; versionCode 5; versionName '1.4.0' }
+ defaultConfig { applicationId 'com.mrvisiontech.quran'; minSdk 23; targetSdk 34; versionCode 6; versionName '1.4.1' }
 }
 
 dependencies { implementation "com.google.android.material:material:1.12.0" }
