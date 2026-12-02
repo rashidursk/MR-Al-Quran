@@ -12,8 +12,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Fetch Quran font and license
+        run: |
+          mkdir -p app/src/main/assets
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/AmiriQuran-Regular.ttf -o app/src/main/assets/AmiriQuran.ttf
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/OFL.txt -o app/src/main/assets/AmiriQuran-OFL.txt
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MR-Al-Quran-v1.2.0
+          name: MR-Al-Quran-v1.4.0
           path: app/build/outputs/apk/debug/*.apk
