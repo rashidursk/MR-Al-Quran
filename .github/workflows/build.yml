@@ -17,8 +17,12 @@ jobs:
           mkdir -p app/src/main/assets
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/AmiriQuran-Regular.ttf -o app/src/main/assets/AmiriQuran.ttf
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/OFL.txt -o app/src/main/assets/AmiriQuran-OFL.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf -o app/src/main/assets/ScheherazadeNew.ttf
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/OFL.txt -o app/src/main/assets/ScheherazadeNew-OFL.txt
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf' -o app/src/main/assets/NotoNaskhArabic.ttf
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/OFL.txt -o app/src/main/assets/NotoNaskhArabic-OFL.txt
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MR-Al-Quran-v1.8.0
+          name: MR-Al-Quran-v2.6.0
           path: app/build/outputs/apk/debug/*.apk
