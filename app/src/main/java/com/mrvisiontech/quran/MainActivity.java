@@ -116,7 +116,7 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
  class IslamicBackdrop extends android.graphics.drawable.Drawable {
  final int previewMode; final boolean reader; final Paint pen=new Paint(3); final Path path=new Path();
  IslamicBackdrop(){this(-1,false);} IslamicBackdrop(int m){this(m,false);} IslamicBackdrop(int m,boolean r){previewMode=m;reader=r;}
- void polygon(Canvas c,float x,float y,float r,int points,float inner,float phase){path.reset();int count=inner==1?points:points*2;for(int i=0;i<count;i++){double a=phase+2*Math.PI*i/count;float d=inner==1||i%2==0?r:r*inner;float xx=x+(float)Math.cos(a)*d,yy=y+(float)Math.sin(a)*d;if(i==0)path.moveTo(xx,yy);else path.lineTo(xx,yy);}path.close();c.drawPath(path,pen);}
+ void polygon(Canvas c,float x,float y,float r,int points,float inner,double phase){path.reset();int count=inner==1?points:points*2;for(int i=0;i<count;i++){double a=phase+2*Math.PI*i/count;float d=inner==1||i%2==0?r:r*inner;float xx=x+(float)Math.cos(a)*d,yy=y+(float)Math.sin(a)*d;if(i==0)path.moveTo(xx,yy);else path.lineTo(xx,yy);}path.close();c.drawPath(path,pen);}
  void flower(Canvas c,float x,float y,float r,int petals){for(int i=0;i<petals;i++){double a=i*2*Math.PI/petals;c.drawCircle(x+(float)Math.cos(a)*r*.43f,y+(float)Math.sin(a)*r*.43f,r*.43f,pen);}c.drawCircle(x,y,r*.2f,pen);}
  void arch(Canvas c,float x,float y,float r){path.reset();path.moveTo(x-r*.65f,y+r);path.lineTo(x-r*.65f,y);path.quadTo(x-r*.65f,y-r*.65f,x,y-r);path.quadTo(x+r*.65f,y-r*.65f,x+r*.65f,y);path.lineTo(x+r*.65f,y+r);c.drawPath(path,pen);}
  void motif(Canvas c,int mode,float x,float y,float r){switch(mode){
@@ -203,7 +203,7 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
   action(notice,studyUi73("অধ্যয়ন ডেটা যাচাই","Verify study data"),this::offlineStorage86);nav();
  }
 
- String appVersion77(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "9.0.0";}}
+ String appVersion77(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "9.0.1";}}
  int green=0xff075747,gold=0xffd9b86d; LinearLayout root,body; android.content.SharedPreferences p; int size=30,current=1; JSONArray list; volatile int generation=0; ScrollView readingScroll; android.media.MediaPlayer player;
  public void onCreate(Bundle b){super.onCreate(b); AudioSessionService.owner=this;p=getSharedPreferences("reader",0);size=p.getInt("size",30);applyReaderPrefs();if(!p.getBoolean("audioFix273",false)){p.edit().putBoolean("continuousAudio",true).putBoolean("repeatAudio",false).putBoolean("audioFix273",true).apply();}try{quranFont=Typeface.createFromAsset(getAssets(),"AmiriQuran.ttf");}catch(Exception e){quranFont=Typeface.create("serif",Typeface.NORMAL);}loadIndo();if(bundledIndo&&!p.getBoolean("indoBuiltinInit",false)){p.edit().putInt("arabicFont",4).putBoolean("indoBuiltinInit",true).apply();}getWindow().setStatusBarColor(green);home();}
  String[] bnFonts={"System","Hind Siliguri","Noto Sans Bengali","Noto Serif Bengali","Anek Bangla","Baloo Da 2","Tiro Bangla","Galada"};
