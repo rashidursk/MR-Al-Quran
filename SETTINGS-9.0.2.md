@@ -1,0 +1,5 @@
+# MR Al Quran 9.0.2 — Material Settings
+
+Based on the 9.0.1 build-fix archive. Settings only: theme-aware curved header with mosque vector and gold edge, grouped rounded cards, vector icons, descriptive rows, values, Material switches and Arabic size slider. Uses existing preferences, menu destinations and bottom navigation. New subtitle strings cover the five existing UI languages; existing translation limitations are retained. The selected app theme and Islamic background are preserved rather than forcing emerald. All original settings entries remain. No new permission or dependency. Existing Android Material library supplies the switches. App version 9.0.2 (69).
+
+Validation: JDK syntax parsing, XML parsing, pinned asset preflight (using local original inputs), resource reference existence and ZIP integrity. Android SDK/Gradle build and device preview not run. The known source differences 27:21 and 59:13 remain unchanged. Retain original Indo-Pak assets already in the repository. The ZIP excludes generated Quran assets and signing secrets. Install as an update with the existing signing key.
