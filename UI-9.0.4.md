@@ -1,0 +1,1 @@
+Header minimum height 68 to 54 dp; back target remains 48 dp. Dashboard palette expanded to 18 distinct colors, dark theme uses tinted panels. Existing card dimensions retained. No Quran or signing changes.

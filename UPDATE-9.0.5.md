@@ -1,0 +1,1 @@
+Fonts & Reading: grouped Material cards, live Arabic and Bengali preview, font names, single arrows, Settings navigation selection. Existing Bengali reset semantics preserved. Java syntax and asset preflight checked; Android build pending.
