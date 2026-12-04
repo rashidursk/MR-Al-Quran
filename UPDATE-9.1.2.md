@@ -1,0 +1,1 @@
+Reader visual refinement: scalable mosque/arch/lantern artwork, quieter background, translation switch card, audio control symbols and capitalization. No Quran content, signing or playback logic changed. No measured performance improvement claimed.
