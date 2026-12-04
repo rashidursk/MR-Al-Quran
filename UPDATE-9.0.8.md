@@ -1,0 +1,1 @@
+Translation & Tafsir: two-column study tools, compact source rows, labeled numeric fields and primary action. Existing source IDs, callbacks and validation preserved. Java parse and asset preflight passed; Android build/device test pending.
