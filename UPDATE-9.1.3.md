@@ -1,0 +1,1 @@
+Minimal reader: one Mushaf/Verse and Translation bar; overflow menu retains zoom, audio, font, fullscreen, rotation, downloads and exact page navigation. Existing banner vectors retained. No measured performance claims. Android runtime testing pending.
