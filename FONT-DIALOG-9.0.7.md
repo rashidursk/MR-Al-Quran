@@ -1,0 +1,1 @@
+Theme-aware font chooser, decorative header, selected row, reserved tick column, dividers and localized Cancel. Existing selection callbacks preserved. Java parse and release preflight passed; Android build pending.
