@@ -1,0 +1,1 @@
+Surah List: compact recycled ListView rows, offline Arabic/Bengali/English names, exact numeric search, colored badges and result count. Revelation type displayed only when available from existing API metadata. Quran assets and signing unchanged. Java parse and release preflight passed; Android compilation and device testing pending.
