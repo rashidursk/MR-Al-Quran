@@ -1,0 +1,1 @@
+9.0.3: shared decorative page headers, Explore Quran before Quran Study, title case, settings section gradients and live Arabic size preview, lighter non-reader background and rounded navigation. Existing reader toolbars and modal dialogs retained. Existing menu heights retained. Requires device testing.
