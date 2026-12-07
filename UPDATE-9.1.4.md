@@ -1,0 +1,1 @@
+v9.1.4: exact Indo-Pak Mushaf continuation headings based on first verse; opening headings remain at original surah_name lines. Arabic, Bengali and English titles. No Quran asset changes. Android build/device test pending.
