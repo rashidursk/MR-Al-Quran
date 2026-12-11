@@ -1,0 +1,1 @@
+Royal Mushaf: compact continuation banner, floral ornaments, refined vector opening border, Bengali/English controls, compact audio label, accessible page jump, retain focus across exact Mushaf page navigation. No changes to Quran assets or signing. Android runtime testing required. Automatic hide and measured performance improvements deferred.
